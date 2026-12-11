@@ -31,8 +31,8 @@
 @property --ms{syntax:'<length>';inherits:true;initial-value:0px}
 
 *,*::before,*::after{box-sizing:border-box}
-html,body{height:100%;overflow:hidden;margin:0;padding:0}
-html{background:var(--green-900);-webkit-text-size-adjust:100%}
+html{height:100%;overflow-x:hidden;overflow-y:auto;background:var(--green-900);-webkit-text-size-adjust:100%}
+body{min-height:100%;margin:0;padding:0;overflow:visible}
 body{
   background:var(--green-900);
   color:#fff;
@@ -362,6 +362,83 @@ body.is-case .badge .hit{pointer-events:none}
    UI LAYER
    ============================================================ */
 .ui{position:fixed;inset:0;z-index:20;pointer-events:none}
+body.projects-active{touch-action:auto}
+body.projects-active .ui{visibility:hidden}
+.stage-spacer{height:100vh;height:100svh}
+.projects-section{
+  position:relative;z-index:30;min-height:100vh;padding:clamp(52px,8vh,96px) 6vw;
+  color:#fff;background:linear-gradient(180deg,#0b2f20 0%,#11402c 55%,#1a5a40 100%);
+}
+.projects-inner{width:min(1120px,100%);margin:0 auto}
+.projects-eyebrow{margin:0 0 8px;color:#cfeee0;font-size:12px;font-weight:800;letter-spacing:.18em}
+.projects-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.projects-heading h2{margin:0;color:#fff;font-size:clamp(36px,6vw,68px);font-weight:800;letter-spacing:-.06em}
+.projects-heading p{margin:0 0 8px;color:rgba(255,255,255,.72);font-size:14px}
+.projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.projects-section .project-card{
+  min-width:0;padding:16px;border:1px solid rgba(207,238,224,.22);border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.06));
+  box-shadow:0 10px 24px rgba(0,0,0,.12);backdrop-filter:blur(8px);
+}
+.projects-section .project-art{
+  display:flex;align-items:flex-end;justify-content:space-between;height:150px;
+  margin-bottom:14px;padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:8px;
+  color:#fff;background:linear-gradient(135deg,#15563b,#72a987);
+}
+.projects-section .project-card:nth-child(2n) .project-art{background:linear-gradient(135deg,#24634b,#a1c8a9)}
+.projects-section .project-art span{font-size:11px;font-weight:800;letter-spacing:.12em}
+.projects-section .project-card h3{margin:0 0 6px;color:#fff;font-size:18px}
+.projects-section .project-card p{min-height:36px;margin:0 0 14px;color:rgba(255,255,255,.74);font-size:13px;line-height:1.45}
+.projects-section .project-demo{padding:8px 13px;font-size:12px}
+.projects-section .project-demo:disabled{opacity:.55;cursor:not-allowed}
+.achievements-section{
+  position:relative;z-index:30;min-height:72vh;padding:clamp(52px,8vh,96px) 6vw;
+  color:#fff;background:linear-gradient(180deg,#1a5a40 0%,#103a29 52%,#0b2f20 100%);
+  border-top:1px solid rgba(207,238,224,.18);
+}
+.achievements-inner{width:min(1120px,100%);margin:0 auto}
+.achievements-eyebrow{margin:0 0 8px;color:#cfeee0;font-size:12px;font-weight:800;letter-spacing:.18em}
+.achievements-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.achievements-heading h2{margin:0;color:#fff;font-size:clamp(36px,6vw,68px);font-weight:800;letter-spacing:-.06em}
+.achievements-heading p{margin:0 0 8px;color:rgba(255,255,255,.72);font-size:14px}
+.achievements-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.achievement-card{
+  display:flex;align-items:flex-start;gap:14px;min-width:0;min-height:140px;padding:20px;
+  border:1px solid rgba(207,238,224,.22);border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+  box-shadow:0 10px 24px rgba(0,0,0,.12);backdrop-filter:blur(8px);
+}
+.achievement-number{
+  display:grid;flex:0 0 38px;height:38px;place-items:center;
+  border:1px solid rgba(207,238,224,.38);border-radius:50%;
+  color:#cfeee0;font-size:12px;font-weight:800;letter-spacing:.04em;
+}
+.achievement-copy{min-width:0}
+.achievement-type{display:block;margin:2px 0 10px;color:#cfeee0;font-size:10px;font-weight:800;letter-spacing:.14em}
+.achievement-card h3{margin:0 0 7px;color:#fff;font-size:17px}
+.achievement-card p{margin:0;color:rgba(255,255,255,.74);font-size:13px;line-height:1.5}
+@media(max-width:650px){
+  .projects-section{padding:34px 16px 44px}
+  .projects-section .projects-heading{align-items:flex-start;flex-direction:column;gap:4px;margin-bottom:14px}
+  .projects-section .projects-heading h2{width:100%;font-size:clamp(32px,9vw,42px);line-height:1.05}
+  .projects-section .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .projects-section .projects-grid .project-card{padding:8px}
+  .projects-section .projects-grid .project-art{height:72px;margin-bottom:7px;padding:7px}
+  .projects-section .projects-grid .project-card h3{font-size:14px}
+  .projects-section .projects-grid .project-card p{min-height:36px;margin-bottom:8px;font-size:10px}
+  .projects-section .projects-grid .project-demo{padding:6px 9px;font-size:10px}
+  .achievements-section{min-height:0;padding:38px 16px 48px}
+  .achievements-heading{align-items:flex-start;flex-direction:column;gap:4px;margin-bottom:18px}
+  .achievements-heading h2{width:100%;font-size:clamp(32px,9vw,42px);line-height:1.05}
+  .achievements-heading p{margin:0;font-size:12px}
+  .achievements-grid{grid-template-columns:1fr;gap:10px}
+  .achievement-card{min-height:0;padding:15px;gap:12px}
+  .achievement-number{flex-basis:34px;height:34px;font-size:11px}
+  .achievement-type{margin:1px 0 7px;font-size:9px}
+  .achievement-card h3{margin-bottom:5px;font-size:15px}
+  .achievement-card p{font-size:12px}
+}
+body.projects-active .stage{pointer-events:none}
 
 .tag{
   display:none;position:absolute;align-items:center;justify-content:center;
@@ -497,7 +574,7 @@ body.is-case .nav-case{opacity:1;pointer-events:auto}
   .frame .wm,.frame .script,.frame .badge{display:none}
 
   .m-only{display:block}
-  .m-wm,.m-script,.m-badge{opacity:0;transition:opacity .9s ease}
+  .m-wm,.m-script,.m-badge{opacity:0}
   html[data-in] .m-wm,html[data-in] .m-script,html[data-in] .m-badge{opacity:1}
   body.is-case .m-wm,body.is-case .m-script,body.is-case .m-badge{
     opacity:0;visibility:hidden;pointer-events:none;
@@ -523,14 +600,14 @@ body.is-case .nav-case{opacity:1;pointer-events:auto}
     scale:var(--mbs,1);
     translate:calc(-288px + 13.5vw) 0;
   }
-  .m-badge .badge .card h4{font-size:38px}
-  .m-badge .badge .yr{font-size:16px}
-  .m-badge .badge .role{margin-top:8px;padding-top:4px;font-size:14px}
+  .m-badge .badge .card h4{font-size:28px}
+  .m-badge .badge .yr{font-size:13px}
+  .m-badge .badge .role{margin-top:8px;padding-top:4px;font-size:11px}
   .m-badge .badge .ph{width:80px;height:90px;margin:8px auto}
-  .m-badge .badge .badge-row{font-size:20px;padding:7px 0 4px}
+  .m-badge .badge .badge-row{font-size:16px;padding:7px 0 4px}
   .m-badge .badge .name-row{display:flex;flex-direction:column;align-items:center;gap:2px}
-  .m-badge .badge .name-row span{font-size:15px}
-  .m-badge .badge .name-row b{font-size:25px;white-space:nowrap}
+  .m-badge .badge .name-row span{font-size:12px}
+  .m-badge .badge .name-row b{font-size:20px;white-space:nowrap}
   .m-badge .card{pointer-events:auto;cursor:pointer;touch-action:manipulation}
   .m-badge .hit{pointer-events:none}
 
@@ -735,6 +812,7 @@ body.is-case .nav-case{opacity:1;pointer-events:auto}
               </div>
             </section>
           </section>
+
         </main>
       </div>
       <div class="flash" id="flash"></div>
@@ -804,6 +882,91 @@ body.is-case .nav-case{opacity:1;pointer-events:auto}
   <div class="m-only m-badge" id="mBadge"></div>
 </div>
 
+<div class="stage-spacer" aria-hidden="true"></div>
+<section class="projects-section" id="projectsSection" aria-labelledby="projectsTitle">
+  <div class="projects-inner">
+    <p class="projects-eyebrow">MY PROJECTS</p>
+    <div class="projects-heading">
+      <h2 id="projectsTitle">Selected projects</h2>
+      <p>Sample projects — add live URLs to enable Demo buttons</p>
+    </div>
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="project-art"><span>01</span><span>WEB</span></div>
+        <h3>Portfolio Website</h3>
+        <p>Responsive personal portfolio and profile.</p>
+        <button class="screen-cta project-demo" type="button" disabled aria-label="Add a demo URL for Portfolio Website">Demo</button>
+      </article>
+      <article class="project-card">
+        <div class="project-art"><span>02</span><span>WEB</span></div>
+        <h3>Task Manager</h3>
+        <p>Organize tasks with a clean dashboard.</p>
+        <button class="screen-cta project-demo" type="button" disabled aria-label="Add a demo URL for Task Manager">Demo</button>
+      </article>
+      <article class="project-card">
+        <div class="project-art"><span>03</span><span>STORE</span></div>
+        <h3>Online Store</h3>
+        <p>Product browsing and shopping experience.</p>
+        <button class="screen-cta project-demo" type="button" disabled aria-label="Add a demo URL for Online Store">Demo</button>
+      </article>
+      <article class="project-card">
+        <div class="project-art"><span>04</span><span>DASHBOARD</span></div>
+        <h3>Weather Dashboard</h3>
+        <p>Weather details in a responsive dashboard.</p>
+        <button class="screen-cta project-demo" type="button" disabled aria-label="Add a demo URL for Weather Dashboard">Demo</button>
+      </article>
+      <article class="project-card">
+        <div class="project-art"><span>05</span><span>FINANCE</span></div>
+        <h3>Expense Tracker</h3>
+        <p>Track spending and review simple summaries.</p>
+        <button class="screen-cta project-demo" type="button" disabled aria-label="Add a demo URL for Expense Tracker">Demo</button>
+      </article>
+      <article class="project-card">
+        <div class="project-art"><span>06</span><span>MOBILE</span></div>
+        <h3>Mobile App UI</h3>
+        <p>A compact app interface for everyday use.</p>
+        <button class="screen-cta project-demo" type="button" disabled aria-label="Add a demo URL for Mobile App UI">Demo</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="achievements-section" id="achievementsSection" aria-labelledby="achievementsTitle">
+  <div class="achievements-inner">
+    <p class="achievements-eyebrow">ACHIEVEMENTS</p>
+    <div class="achievements-heading">
+      <h2 id="achievementsTitle">Milestones &amp; recognition</h2>
+      <p>Add your certifications, achievements, and highlights</p>
+    </div>
+    <ol class="achievements-grid">
+      <li class="achievement-card">
+        <span class="achievement-number" aria-hidden="true">01</span>
+        <div class="achievement-copy">
+          <span class="achievement-type">CERTIFICATIONS</span>
+          <h3>Certifications &amp; awards</h3>
+          <p>Add the certification or award name, issuing organization, and date.</p>
+        </div>
+      </li>
+      <li class="achievement-card">
+        <span class="achievement-number" aria-hidden="true">02</span>
+        <div class="achievement-copy">
+          <span class="achievement-type">PROJECT MILESTONES</span>
+          <h3>Project achievements</h3>
+          <p>Highlight a project outcome, contribution, or measurable result.</p>
+        </div>
+      </li>
+      <li class="achievement-card">
+        <span class="achievement-number" aria-hidden="true">03</span>
+        <div class="achievement-copy">
+          <span class="achievement-type">LEARNING</span>
+          <h3>Learning milestones</h3>
+          <p>Add completed courses, technical challenges, or other milestones.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <script>
 (function(){
 'use strict';
@@ -856,6 +1019,7 @@ var trans = document.getElementById('trans');
 var caseplate = document.getElementById('caseplate');
 var screenEl = document.getElementById('screen');
 var flashEl  = document.getElementById('flash');
+var projectsSection = document.getElementById('projectsSection');
 var screenApp = document.getElementById('screenApp');
 var screenPanels = [].slice.call(screenApp.querySelectorAll('[data-screen-panel]'));
 var screenNav = [].slice.call(screenApp.querySelectorAll('[data-screen-target]'));
@@ -875,6 +1039,9 @@ var prevBtn = document.getElementById('prev');
 var nextBtn = document.getElementById('next');
 var hit = document.getElementById('hit');
 var mBadge = document.getElementById('mBadge');
+var mWm = document.querySelector('.m-wm');
+var mScript = document.querySelector('.m-script');
+var mobileBadge = null;
 
 var tags = [t1,t2,t3,t4];
 
@@ -1006,7 +1173,8 @@ var EASE = 'cubic-bezier(.2,.8,.2,1)';
 function startSway(){
   if (RM) return;
   if (sway) { sway.cancel(); sway = null; }
-  sway = badge.animate(
+  var targetBadge = isMob() ? mobileBadge : badge;
+  sway = targetBadge.animate(
     [{ transform:'rotate(-1.1deg)' }, { transform:'rotate(1.1deg)' }],
     { duration:3200, iterations:Infinity, direction:'alternate', easing:'ease-in-out' }
   );
@@ -1017,6 +1185,9 @@ function entrance(){
   root.dataset.in = '1';
 
   var preEls = tags.concat([wm, scriptEl, badge, hint]);
+  var heroWm = isMob() ? mWm : wm;
+  var heroScript = isMob() ? mScript : scriptEl;
+  var heroBadge = isMob() ? mobileBadge : badge;
 
   if (RM){
     preEls.forEach(function(el){ el.classList.remove('pre'); el.style.opacity = 1; });
@@ -1031,19 +1202,19 @@ function entrance(){
     );
   });
 
-  wm.animate(
+  heroWm.animate(
     [{ opacity:0, transform:'translateY(60px)', clipPath:'inset(100% 0 0 0)' },
      { opacity:1, transform:'none', clipPath:'inset(0 0 0 0)' }],
     { duration:1100, delay:260, easing:EASE, fill:'both' }
   );
 
-  scriptEl.animate(
+  heroScript.animate(
     [{ opacity:0, clipPath:'inset(0 100% 0 0)' },
      { opacity:1, clipPath:'inset(0 0 0 0)' }],
     { duration:900, delay:1050, easing:'cubic-bezier(.5,0,.3,1)', fill:'both' }
   );
 
-  badge.animate(
+  heroBadge.animate(
     [{ opacity:0, transform:'translateY(-120%) rotate(8deg)' },
      { opacity:1, transform:'translateY(0) rotate(-3deg)', offset:.6 },
      { opacity:1, transform:'rotate(1.6deg)', offset:.8 },
@@ -1067,35 +1238,41 @@ function entrance(){
 function heroOut(){
   var d = RM ? 0 : 380;
   var ease = 'cubic-bezier(.5,0,.75,0)';
-  clear(wm); clear(scriptEl); clear(badge);
+  var heroWm = isMob() ? mWm : wm;
+  var heroScript = isMob() ? mScript : scriptEl;
+  var heroBadge = isMob() ? mobileBadge : badge;
+  clear(heroWm); clear(heroScript); clear(heroBadge);
   if (sway) { sway.cancel(); sway = null; }
 
-  wm.animate(
+  heroWm.animate(
     [{ opacity:1, transform:'none' }, { opacity:0, transform:'translateY(-40px)' }],
     { duration:d, easing:ease, fill:'forwards' }
   );
-  scriptEl.animate(
+  heroScript.animate(
     [{ opacity:1 }, { opacity:0 }],
     { duration:d, easing:ease, fill:'forwards' }
   );
-  badge.animate(
+  heroBadge.animate(
     [{ opacity:1, transform:'none' }, { opacity:0, transform:'translateY(-110%) rotate(-6deg)' }],
     { duration:d, easing:ease, fill:'forwards' }
   );
 }
 
 function heroIn(){
-  clear(wm); clear(scriptEl); clear(badge);
+  var heroWm = isMob() ? mWm : wm;
+  var heroScript = isMob() ? mScript : scriptEl;
+  var heroBadge = isMob() ? mobileBadge : badge;
+  clear(heroWm); clear(heroScript); clear(heroBadge);
 
-  wm.animate(
+  heroWm.animate(
     [{ opacity:0, transform:'translateY(40px)' }, { opacity:1, transform:'none' }],
     { duration:RM?0:700, easing:EASE, fill:'forwards' }
   );
-  scriptEl.animate(
+  heroScript.animate(
     [{ opacity:0, clipPath:'inset(0 100% 0 0)' }, { opacity:1, clipPath:'inset(0 0 0 0)' }],
     { duration:RM?0:700, delay:RM?0:250, easing:'cubic-bezier(.5,0,.3,1)', fill:'forwards' }
   );
-  badge.animate(
+  heroBadge.animate(
     [{ opacity:0, transform:'translateY(-110%) rotate(6deg)' },
      { opacity:1, transform:'translateY(0) rotate(-2deg)', offset:.7 },
      { opacity:1, transform:'rotate(0deg)' }],
@@ -1294,9 +1471,33 @@ function swapTo(n){
   });
 }
 
+function showProjects(){
+  if (mode !== 'case' || busy || idx !== CASES.length - 1) return;
+  mode = 'projects';
+  document.body.classList.add('projects-active');
+  setTimeout(function(){
+    if (mode !== 'projects') return;
+    var projectTop = projectsSection.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, projectTop);
+  }, 50);
+}
+
+window.addEventListener('scroll', function(){
+  if (window.scrollY > 2){
+    if (mode !== 'projects'){
+      mode = 'projects';
+      document.body.classList.add('projects-active');
+    }
+  } else if (mode === 'projects'){
+    mode = 'case';
+    document.body.classList.remove('projects-active');
+  }
+}, { passive:true });
+
 function next(){
   if (mode !== 'case' || busy) return;
-  swapTo((idx + 1) % CASES.length);
+  if (idx === CASES.length - 1) showProjects();
+  else swapTo(idx + 1);
 }
 function prev(){
   if (mode !== 'case' || busy) return;
@@ -1355,6 +1556,7 @@ function toHero(){
    INPUT
    ============================================================ */
 window.addEventListener('wheel', function(e){
+  if (mode === 'projects' || document.body.classList.contains('projects-active') || window.scrollY > 2) return;
   e.preventDefault();
   if (Date.now() < lockUntil) return;
   if (Math.abs(e.deltaY) < 18) return;
@@ -1374,6 +1576,7 @@ window.addEventListener('touchstart', function(e){
 }, { passive:true });
 
 window.addEventListener('touchend', function(e){
+  if (mode === 'projects' || document.body.classList.contains('projects-active') || window.scrollY > 2) return;
   var dy = touchY - e.changedTouches[0].clientY;
   var dx = touchX - e.changedTouches[0].clientX;
 
@@ -1389,6 +1592,7 @@ window.addEventListener('touchend', function(e){
 }, { passive:true });
 
 window.addEventListener('keydown', function(e){
+  if (mode === 'projects' || document.body.classList.contains('projects-active') || window.scrollY > 2) return;
   var k = e.key;
   if (mode === 'hero'){
     if (k === 'ArrowDown' || k === 'PageDown' || k === ' '){ e.preventDefault(); toCase(); }
@@ -1431,7 +1635,7 @@ hit.addEventListener('pointerenter', function(){
 window.addEventListener('resize', function(){
   setN();
   frame.classList.remove('glide');
-  place(mode);
+  place(mode === 'projects' ? 'case' : mode);
   if (mode === 'hero') fitHero();
 });
 
@@ -1447,6 +1651,7 @@ function boot(){
   clone.classList.remove('pre');
   clone.querySelectorAll('[id]').forEach(function(el){ el.removeAttribute('id'); });
   mBadge.appendChild(clone);
+  mobileBadge = clone;
 
   place('hero');
   fitHero();
