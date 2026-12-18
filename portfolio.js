@@ -1,46 +1,219 @@
 const screenApp = document.getElementById("screenApp");
+const projectSection = document.getElementById("projectsSection");
+
+if (projectSection) {
+  const projectFilters = Array.from(projectSection.querySelectorAll("[data-project-filter]"));
+  const projectCards = Array.from(projectSection.querySelectorAll("[data-project-category]"));
+
+  function filterProjects(category) {
+    if (!category) return;
+    projectFilters.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.projectFilter === category));
+    });
+    projectCards.forEach((card) => {
+      card.hidden = card.dataset.projectCategory !== category;
+    });
+  }
+
+  projectSection.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest("[data-project-filter]");
+    if (button && projectSection.contains(button)) {
+      filterProjects(button.dataset.projectFilter);
+    }
+  });
+
+  const selectedFilter = projectFilters.find((button) => button.getAttribute("aria-pressed") === "true");
+  filterProjects(selectedFilter?.dataset.projectFilter || "apps");
+}
 
 if (screenApp) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const experienceFields = screenApp.querySelectorAll("[data-edit-key]");
-  const editStatus = screenApp.querySelector("#editStatus");
-  let storageAvailable = true;
+  const screenContent = screenApp.querySelector("#screenContent");
 
-  function reportStorageError(error) {
-    storageAvailable = false;
-    if (editStatus) {
-      editStatus.textContent = "This browser blocked saving; edits will last until this page is closed.";
-    }
-    console.error("Could not save portfolio experience edits.", error);
+  if (screenContent) {
+    screenApp.querySelectorAll("[data-screen-scroll]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = button.dataset.screenScroll === "down" ? 1 : -1;
+        screenContent.scrollBy({
+          top: direction * Math.max(160, screenContent.clientHeight * 0.72),
+          behavior: reducedMotion ? "auto" : "smooth"
+        });
+      });
+    });
   }
 
-  experienceFields.forEach((field) => {
-    const editKey = field.dataset.editKey === undefined ? "" : field.dataset.editKey;
-    const key = `arun-portfolio-${editKey}`;
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        entry.target.classList.remove("reveal-pending");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
 
-    if (storageAvailable) {
-      try {
-        const savedValue = window.localStorage.getItem(key);
-        if (savedValue !== null) {
-          field.textContent = savedValue;
-        }
-      } catch (error) {
-        reportStorageError(error);
-      }
-    }
-
-    field.addEventListener("input", () => {
-      if (!storageAvailable) return;
-
-      try {
-        const value = field.textContent === null ? "" : field.textContent;
-        window.localStorage.setItem(key, value);
-        if (editStatus) editStatus.textContent = "Experience changes saved on this device.";
-      } catch (error) {
-        reportStorageError(error);
-      }
+    revealItems.forEach((item) => {
+      item.classList.add("reveal-pending");
+      revealObserver.observe(item);
     });
-  });
+  }
+
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const experienceCards = document.querySelectorAll(".experience-card");
+    const cardText = new Map();
+    const textSelector = ".experience-card-head h3, .experience-role, .experience-meta span, .experience-card h4, .experience-card li";
+
+    experienceCards.forEach((card) => {
+      const blocks = [];
+      card.querySelectorAll(textSelector).forEach((element) => {
+        const text = element.textContent.trim();
+        if (!text) return;
+
+        const accessibleText = document.createElement("span");
+        accessibleText.className = "experience-typewriter-accessible";
+        accessibleText.textContent = text;
+
+        const output = document.createElement("span");
+        output.className = "experience-typewriter-output";
+        output.setAttribute("aria-hidden", "true");
+
+        element.replaceChildren(accessibleText, output);
+        element.classList.add("experience-typewriter-pending");
+        blocks.push({ element, output, text });
+      });
+      cardText.set(card, blocks);
+    });
+
+    const experienceObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+
+        const blocks = cardText.get(entry.target);
+        if (!blocks) return;
+        let blockIndex = 0;
+
+        function typeNextBlock() {
+          const block = blocks[blockIndex++];
+          if (!block) return;
+
+          block.element.classList.remove("experience-typewriter-pending");
+          let characterIndex = 0;
+
+          function typeNextCharacter() {
+            if (characterIndex >= block.text.length) {
+              block.output.classList.remove("is-typing");
+              window.setTimeout(typeNextBlock, 65);
+              return;
+            }
+
+            characterIndex++;
+            block.output.textContent = block.text.slice(0, characterIndex);
+            block.output.classList.add("is-typing");
+            const character = block.text.charAt(characterIndex - 1);
+            window.setTimeout(typeNextCharacter, /[.,;:!?]/.test(character) ? 42 : 10);
+          }
+
+          typeNextCharacter();
+        }
+
+        typeNextBlock();
+      });
+    }, { threshold: 0.16 });
+
+    experienceCards.forEach((card) => experienceObserver.observe(card));
+  }
+
+  if (!reducedMotion) {
+    const homePanel = screenApp.querySelector('[data-screen-panel="0"]');
+    if (homePanel) {
+      let hasTypedHomePanel = false;
+      function typeHomePanel() {
+        if (hasTypedHomePanel) return;
+        hasTypedHomePanel = true;
+
+        const preservedElements = Array.from(homePanel.querySelectorAll("h1,h2,p,li,button,a,.home-stat")).map((element) => {
+          const bounds = element.getBoundingClientRect();
+          const originalStyles = { element, minHeight: element.style.minHeight, minWidth: element.style.minWidth };
+          if (bounds.height > 0) element.style.minHeight = `${bounds.height}px`;
+          if (element.tagName === "A" && bounds.width > 0) element.style.minWidth = `${bounds.width}px`;
+          return originalStyles;
+        });
+
+        const textNodes = [];
+        const walker = document.createTreeWalker(homePanel, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const parent = node.parentElement;
+          if (node.textContent?.trim() && parent && !parent.closest('[aria-hidden="true"]')) {
+            textNodes.push(node);
+          }
+        }
+
+        const blocks = textNodes.map((node) => {
+          const text = node.textContent || "";
+          const accessibleText = document.createElement("span");
+          accessibleText.className = "screen-typewriter-accessible";
+          accessibleText.textContent = text;
+
+          const output = document.createElement("span");
+          output.className = "screen-typewriter-output";
+          output.setAttribute("aria-hidden", "true");
+
+          const wrapper = document.createElement("span");
+          wrapper.className = "screen-typewriter-wrapper";
+          wrapper.append(accessibleText, output);
+          node.parentNode.replaceChild(wrapper, node);
+          return { output, wrapper, text };
+        });
+
+        let blockIndex = 0;
+
+        function restoreHomePanel() {
+          blocks.forEach((block) => {
+            block.wrapper.parentNode?.replaceChild(document.createTextNode(block.text), block.wrapper);
+          });
+          preservedElements.forEach(({ element, minHeight, minWidth }) => {
+            element.style.minHeight = minHeight;
+            element.style.minWidth = minWidth;
+          });
+        }
+
+        function typeNextBlock() {
+          const block = blocks[blockIndex++];
+          if (!block) {
+            restoreHomePanel();
+            return;
+          }
+          let characterIndex = 0;
+
+          function typeNextCharacter() {
+            if (characterIndex >= block.text.length) {
+              block.output.classList.remove("is-typing");
+              window.setTimeout(typeNextBlock, 55);
+              return;
+            }
+
+            characterIndex++;
+            block.output.textContent = block.text.slice(0, characterIndex);
+            block.output.classList.add("is-typing");
+            const character = block.text.charAt(characterIndex - 1);
+            window.setTimeout(typeNextCharacter, /[.,;:!?]/.test(character) ? 42 : 10);
+          }
+
+          typeNextCharacter();
+        }
+
+        typeNextBlock();
+      }
+
+      screenApp.addEventListener("portfolio:panelshown", (event) => {
+        if (event instanceof CustomEvent && event.detail === 0) typeHomePanel();
+      });
+    }
+  }
 
   function navigateTo(index) {
     const panelCount = screenApp.querySelectorAll("[data-screen-panel]").length;
@@ -64,50 +237,8 @@ if (screenApp) {
   const resumeStatus = screenApp.querySelector("#resumeStatus");
   if (downloadResume) {
     downloadResume.addEventListener("click", () => {
-      const readField = (key) => {
-        const field = screenApp.querySelector(`[data-edit-key="${key}"]`);
-        return field && field.textContent ? field.textContent.trim() : "";
-      };
-      const isPrompt = (value) => /^(add\b|employment period$)/i.test(value);
-      const company = readField("company");
-      const jobTitle = readField("job-title");
-      const period = readField("period");
-      const technologies = readField("technologies");
-      const responsibilities = readField("responsibilities");
-      const achievement = readField("achievement");
-      const experienceIsIncomplete = [company, period, responsibilities, achievement].some(
-        (value) => !value || isPrompt(value)
-      );
-      const experience = experienceIsIncomplete
-        ? "Employment details: Replace the prompts in the editable timeline with verified experience."
-        : [
-            `${jobTitle} | ${company}`,
-            period,
-            `Technologies: ${technologies}`,
-            `Responsibilities: ${responsibilities}`,
-            `Key achievement: ${achievement}`
-          ].join("\n");
-      const skills = Array.from(screenApp.querySelectorAll(".skill-card"))
-        .map((card) => {
-          const heading = card.querySelector("h3");
-          const category = heading && heading.textContent ? heading.textContent.trim() : "";
-          const items = Array.from(card.querySelectorAll(".skill-chips span"))
-            .map((item) => item.textContent ? item.textContent.trim() : "")
-            .filter(Boolean)
-            .join(", ");
-          return `${category}: ${items}`;
-        })
-        .join("\n");
-      const resume = [
-        "ARUN KUMAR M",
-        "SOFTWARE DEVELOPER",
-        "",
-        "TECHNICAL SKILLS",
-        skills,
-        "",
-        "PROFESSIONAL EXPERIENCE",
-        experience
-      ].join("\n");
+      const resume = document.getElementById("resumeText")?.textContent;
+      if (!resume) return;
 
       try {
         const file = new Blob([resume], { type: "text/plain;charset=utf-8" });
@@ -120,9 +251,7 @@ if (screenApp) {
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
         if (resumeStatus) {
-          resumeStatus.textContent = experienceIsIncomplete
-            ? "Resume draft downloaded. Add verified experience details to complete it."
-            : "Resume downloaded.";
+          resumeStatus.textContent = "Resume downloaded.";
         }
       } catch (error) {
         if (resumeStatus) resumeStatus.textContent = "The resume could not be downloaded in this browser.";
@@ -197,4 +326,21 @@ if (screenApp) {
   } else {
     setupMobileBadgeShake();
   }
+}
+
+const enquiryForm = document.querySelector("#enquiryForm");
+if (enquiryForm instanceof HTMLFormElement) {
+  const enquiryStatus = document.querySelector("#enquiryStatus");
+  enquiryForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(enquiryForm);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const subject = String(formData.get("subject") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+    if (enquiryStatus) enquiryStatus.textContent = "Opening your email app with the enquiry details.";
+    window.location.href = `mailto:arunaakash114@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
 }
